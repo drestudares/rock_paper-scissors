@@ -19,7 +19,10 @@ function getComputerChoice() {
 
 // Get a human choice with a prompt
 function getHumanChoice(){
-    let choice = prompt("Please, enter your choice: Rock, Paper or Scissors?");
+    let choice = prompt(`You: ${humanScore}
+Computer: ${computerScore}
+Please, enter your choice: Rock, Paper or Scissors?`);
+
     let humanChoice = choice.toLowerCase();
     return humanChoice;
 }
@@ -30,17 +33,20 @@ function playRound (humanChoice, computerChoice) {
         (humanChoice == "paper" && computerChoice == "rock") ||
         (humanChoice == "scissors" && computerChoice == "paper")) {
             humanScore++;
-            console.log(`You win! Your choice: ${humanChoice}
-                 beats Computer choice: ${computerChoice}`);
+            alert(`You win! 
+Your choice: ${humanChoice}
+beats Computer choice: ${computerChoice}`);
         }
     else if (humanChoice == computerChoice) {
-        console.log(`It's a tie! Your choice: ${humanChoice} 
-            is equal to Computer choice: ${computerChoice}`);
+        alert(`It's a tie! 
+Your choice: ${humanChoice} 
+is equal to Computer choice: ${computerChoice}`);
     }
     else {
         computerScore++;
-        console.log(`You lose! Computer choice: ${computerChoice}
-             beats your choice: ${humanChoice}`);
+    alert(`You lose! 
+Computer choice: ${computerChoice}
+beats your choice: ${humanChoice}`);
     }
 }
 
@@ -49,6 +55,29 @@ const humanSelection = getHumanChoice();
 const computerSelection = getComputerChoice();
 
 playRound(humanSelection, computerSelection);
+
+
+//  Play a game with 5 rounds, If a player beats the other player in 5 rounds, the player wins
+function playGame () {
+    if (humanScore == 5) {
+        alert(`You: ${humanScore}
+Computer: ${computerScore}
+            You are the winner of the match!`);
+    }
+    else if (computerScore == 5) {
+        alert(`You: ${humanScore}
+Computer: ${computerScore}
+            The computer is the winner of the match!`);
+    }
+    else {
+        const humanSelection = getHumanChoice();
+        const computerSelection = getComputerChoice();
+        playRound(humanSelection, computerSelection);
+        playGame();
+    }
+}
+
+playGame();
 
 
 
